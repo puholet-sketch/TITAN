@@ -16,6 +16,12 @@ v: 4
 - Каталог: JSON/shared-пакет; провайдер commerce сменный (mock → own API).
 - Бренд/копирайт TITAN — не клонировать чужие бренды/фото как свои.
 
+## Lenovo (связь с ASUS)
+
+- SSH: `sa@192.168.1.39`, ключ `%USERPROFILE%\.ssh\id_samostroy_lenovo` (alias `ssh lenovo`).
+- Шпаргалка: `deploy/lenovo-access.md` · runbook СамоСтрой: `D:\projects\samostroy\docs\modules\lenovo-server.md`.
+- CF `api.vzapare.ru` может быть ok при мёртвом LAN SSH — тогда разбудить ноут / починить Wi‑Fi, не «изобретать» другой хост.
+
 ## Стек
 
 `apps/web` Astro + Tailwind · `apps/api` Node/Fastify · `deploy/docker-compose` · `packages/shared`

@@ -1,16 +1,16 @@
 {
   "v": 4,
   "updated": "2026-12-08",
-  "status": "blocked-lenovo-ssh",
+  "status": "api-live-on-lenovo",
   "goal": "TITAN API on Lenovo via CF api-titan.vzapare.ru",
-  "next": "Restore LAN SSH to sa@192.168.1.39; run deploy/sync-to-lenovo.ps1; add YOOKASSA keys",
+  "next": "add YOOKASSA keys",
   "blockers": [
-    "LAN SSH to 192.168.1.39 times out (API image not on Lenovo yet → api-titan 502)",
-    "YOOKASSA_SHOP_ID/SECRET empty"
+    "yookassa empty",
+    "AmneziaVPN breaks IPv4 LAN"
   ],
   "hot_files": [
-    "deploy/README.md",
     "deploy/sync-to-lenovo.ps1",
+    "deploy/README.md",
     "deploy/docker-compose.yml",
     "apps/api/.env"
   ]

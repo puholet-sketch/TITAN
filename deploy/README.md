@@ -5,7 +5,8 @@
 | | |
 |---|---|
 | Хост | Lenovo V15-IIL (`i5lenovo`), пользователь `sa` |
-| LAN | `192.168.1.39` · SSH key `%USERPROFILE%\.ssh\id_samostroy_lenovo` |
+| LAN | `192.168.1.39` · SSH key `%USERPROFILE%\.ssh\id_samostroy_lenovo` · override `TITAN_LENOVO_HOST` |
+| VPN caveat | **AmneziaVPN** на ASUS часто крадёт маршрут `192.168.1.0/24` → IPv4 SSH/RDP к Lenovo «пропадает», при этом публичный `https://api.vzapare.ru/health` и IPv6 LL (`fe80::6e94:66ff:fe69:2e1d%<ifindex>`) остаются живы. Отключите VPN или задайте `$env:TITAN_LENOVO_HOST` — `sync-to-lenovo.ps1` сам падает на IPv6 LL. |
 | Репо на диске | `/home/sa/titan` |
 | API | `http://127.0.0.1:3001` (порт **не** 8787 — тот занят СамоСтрой) |
 | Health | `GET /health` → `{"ok":true,"service":"titan-api",…}` |
