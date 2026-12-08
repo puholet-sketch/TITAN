@@ -23,10 +23,13 @@ npm run dev
 ## API (локально / Docker)
 
 ```bash
+cp apps/api/.env.example apps/api/.env   # shopId + secret ЮKassa
 cd apps/api && npm install && npm run dev
 # или
 cd deploy && docker compose up -d --build
 ```
+
+Оплата: `docs/payments-yookassa.md`
 
 ## Ассортимент v1
 

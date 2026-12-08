@@ -1,40 +1,48 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import site from "../data/site.json";
 
 const apiUrl = import.meta.env.PUBLIC_API_URL || "";
+const base = import.meta.env.BASE_URL;
 ---
 
-<Layout title="Оформление — TITAN" description="Оформление заказа TITAN">
+<Layout title="Оформление — TITAN" description="Оплата заказа TITAN картой через ЮKassa">
   <section class="mx-auto max-w-3xl px-4 py-14 md:px-6">
     <p class="text-xs uppercase tracking-[0.3em] text-mute">Checkout</p>
-    <h1 class="font-display mt-2 text-4xl">Оформление</h1>
+    <h1 class="font-display mt-2 text-4xl">Оформление и оплата</h1>
     <p class="mt-3 text-mute">
-      На этапе GitHub Pages заказ уходит как заявка. Когда поднимем API на Lenovo — сюда же полетит `POST /orders`.
+      После отправки формы откроется безопасная оплата {site.payment.label}. Чек и статус заказа придут на email / телефон.
     </p>
 
     <div id="checkout-summary" class="mt-8 rounded-2xl border border-line bg-panel/70 p-5 text-sm"></div>
 
-    <form id="checkout-form" class="mt-8 space-y-4" data-api={apiUrl}>
+    <form id="checkout-form" class="mt-8 space-y-4" data-api={apiUrl} data-base={base}>
       <label class="block text-sm">
         <span class="text-mute">Имя</span>
-        <input required name="name" class="mt-1 w-full rounded-xl border border-line bg-ink px-4 py-3 outline-none focus:border-accent" />
+        <input required name="name" autocomplete="name" class="mt-1 w-full rounded-xl border border-line bg-ink px-4 py-3 outline-none focus:border-accent" />
       </label>
       <label class="block text-sm">
         <span class="text-mute">Телефон</span>
-        <input required name="phone" type="tel" class="mt-1 w-full rounded-xl border border-line bg-ink px-4 py-3 outline-none focus:border-accent" />
+        <input required name="phone" type="tel" autocomplete="tel" class="mt-1 w-full rounded-xl border border-line bg-ink px-4 py-3 outline-none focus:border-accent" />
       </label>
       <label class="block text-sm">
         <span class="text-mute">Email</span>
-        <input name="email" type="email" class="mt-1 w-full rounded-xl border border-line bg-ink px-4 py-3 outline-none focus:border-accent" />
+        <input required name="email" type="email" autocomplete="email" class="mt-1 w-full rounded-xl border border-line bg-ink px-4 py-3 outline-none focus:border-accent" />
       </label>
       <label class="block text-sm">
-        <span class="text-mute">Комментарий</span>
+        <span class="text-mute">Комментарий к доставке</span>
         <textarea name="comment" rows="3" class="mt-1 w-full rounded-xl border border-line bg-ink px-4 py-3 outline-none focus:border-accent"></textarea>
       </label>
       <button type="submit" class="rounded-full bg-accent px-6 py-3 text-sm font-bold text-ink">
-        Отправить заявку
+        Перейти к оплате
       </button>
       <p id="checkout-status" class="text-sm text-mute"></p>
+      {!apiUrl && (
+        <p class="rounded-xl border border-line bg-panel/50 p-4 text-sm text-mute">
+          API ещё не подключен к витрине (`PUBLIC_API_URL`). Поднимите Docker API на Lenovo + Cloudflare Tunnel,
+          затем задайте URL в GitHub Actions secrets / env — и кнопка оплаты заработает.
+        </p>
+      )}
     </form>
   </section>
 
@@ -51,7 +59,12 @@ const apiUrl = import.meta.env.PUBLIC_API_URL || "";
       else {
         const total = items.reduce((s, i) => s + i.priceRub * i.qty, 0);
         box.innerHTML =
-          items.map((i) => `<div class="flex justify-between py-1"><span>${i.name} × ${i.qty}</span><span>${money(i.priceRub * i.qty)}</span></div>`).join("") +
+          items
+            .map(
+              (i) =>
+                `<div class="flex justify-between py-1"><span>${i.name} × ${i.qty}</span><span>${money(i.priceRub * i.qty)}</span></div>`,
+            )
+            .join("") +
           `<div class="mt-3 flex justify-between border-t border-line pt-3 font-semibold"><span>Итого</span><span>${money(total)}</span></div>`;
       }
     }
@@ -64,6 +77,11 @@ const apiUrl = import.meta.env.PUBLIC_API_URL || "";
         if (status) status.textContent = "Добавьте товар в корзину.";
         return;
       }
+      const api = form.dataset.api?.trim();
+      if (!api) {
+        if (status) status.textContent = "Оплата пока недоступна: не задан PUBLIC_API_URL.";
+        return;
+      }
       const data = new FormData(form);
       const payload = {
         name: String(data.get("name") || ""),
@@ -71,29 +89,23 @@ const apiUrl = import.meta.env.PUBLIC_API_URL || "";
         email: String(data.get("email") || ""),
         comment: String(data.get("comment") || ""),
         items: items.map((i) => ({ productId: i.id, qty: i.qty })),
-        source: "web" as const,
+        source: "pages" as const,
       };
-      const api = form.dataset.api;
-      if (status) status.textContent = "Отправляем…";
+      if (status) status.textContent = "Создаём платёж…";
       try {
-        if (api) {
-          const res = await fetch(`${api.replace(/\/$/, "")}/orders`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
-          });
-          if (!res.ok) throw new Error("API error");
-        } else {
-          // Pages phase: persist locally / mailto fallback later
-          const leads = JSON.parse(localStorage.getItem("titan-leads") || "[]");
-          leads.push({ ...payload, at: new Date().toISOString() });
-          localStorage.setItem("titan-leads", JSON.stringify(leads));
-        }
+        const res = await fetch(`${api.replace(/\/$/, "")}/orders`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(json.error || "API error");
+        if (!json.confirmationUrl) throw new Error("no_confirmation_url");
         localStorage.removeItem(KEY);
-        if (status) status.textContent = "Заявка принята. Мы свяжемся для подтверждения.";
-        form.reset();
-      } catch {
-        if (status) status.textContent = "Не удалось отправить. Сохраните телефон — ответим вручную.";
+        window.location.href = json.confirmationUrl as string;
+      } catch (err) {
+        console.error(err);
+        if (status) status.textContent = "Не удалось создать оплату. Проверьте API / ключи ЮKassa и попробуйте снова.";
       }
     });
   </script>

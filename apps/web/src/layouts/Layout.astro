@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import site from "../data/site.json";
 
 interface Props {
   title?: string;
@@ -11,6 +12,7 @@ const {
   description = "Orbit Sling, Commute Pack и Transit Pack. Три формы одной системы.",
 } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const { contacts } = site;
 ---
 
 <!doctype html>
@@ -70,8 +72,27 @@ const base = import.meta.env.BASE_URL;
         </div>
         <div class="text-sm text-mute">
           <p class="mb-2 text-paper">Контакты</p>
-          <p>Telegram / WhatsApp — подключим после подтверждения</p>
-          <p class="mt-2">Доставка по РФ · примерка по договорённости</p>
+          {contacts.phoneDisplay && contacts.phone ? (
+            <a class="block hover:text-paper" href={`tel:${contacts.phone}`}>{contacts.phoneDisplay}</a>
+          ) : null}
+          {contacts.telegram ? (
+            <a class="block hover:text-paper" href={`https://t.me/${contacts.telegram.replace(/^@/, "")}`} target="_blank" rel="noreferrer">
+              Telegram @{contacts.telegram.replace(/^@/, "")}
+            </a>
+          ) : null}
+          {contacts.whatsapp ? (
+            <a class="block hover:text-paper" href={`https://wa.me/${contacts.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">
+              WhatsApp
+            </a>
+          ) : null}
+          {contacts.email ? (
+            <a class="block hover:text-paper" href={`mailto:${contacts.email}`}>{contacts.email}</a>
+          ) : null}
+          {!contacts.phone && !contacts.telegram && !contacts.whatsapp && !contacts.email ? (
+            <p>Напишите в заказ — ответим по телефону / мессенджеру</p>
+          ) : null}
+          <p class="mt-2">Отправка из: {contacts.shipFrom}</p>
+          <p class="mt-1">Доставка по РФ · {site.payment.label}</p>
         </div>
       </div>
     </footer>

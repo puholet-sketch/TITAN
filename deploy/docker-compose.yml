@@ -7,22 +7,11 @@ services:
       - "3001:3001"
     environment:
       PORT: 3001
-      # DATABASE_URL: postgres://titan:titan@db:5432/titan
-    # depends_on:
-    #   - db
-
-  # db:
-  #   image: postgres:16-alpine
-  #   container_name: titan-db
-  #   restart: unless-stopped
-  #   environment:
-  #     POSTGRES_USER: titan
-  #     POSTGRES_PASSWORD: titan
-  #     POSTGRES_DB: titan
-  #   volumes:
-  #     - titan_pg:/var/lib/postgresql/data
-  #   ports:
-  #     - "5432:5432"
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-https://puholet-sketch.github.io/TITAN}
+      YOOKASSA_SHOP_ID: ${YOOKASSA_SHOP_ID:-}
+      YOOKASSA_SECRET_KEY: ${YOOKASSA_SECRET_KEY:-}
+      YOOKASSA_VAT_CODE: ${YOOKASSA_VAT_CODE:-1}
+      YOOKASSA_SEND_RECEIPT: ${YOOKASSA_SEND_RECEIPT:-}
 
   # tunnel:
   #   image: cloudflare/cloudflared:latest
@@ -31,6 +20,3 @@ services:
   #   command: tunnel --no-autoupdate run --token ${CF_TUNNEL_TOKEN}
   #   depends_on:
   #     - api
-
-# volumes:
-#   titan_pg:

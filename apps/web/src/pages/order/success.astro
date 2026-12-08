@@ -1,0 +1,43 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const base = import.meta.env.BASE_URL;
+const apiUrl = import.meta.env.PUBLIC_API_URL || "";
+---
+
+<Layout title="Заказ оплачен — TITAN" description="Статус оплаты заказа TITAN">
+  <section class="mx-auto max-w-2xl px-4 py-20 text-center md:px-6">
+    <p class="text-xs uppercase tracking-[0.3em] text-accent">Order</p>
+    <h1 class="font-display mt-3 text-4xl">Спасибо</h1>
+    <p id="order-msg" class="mt-4 text-mute">
+      Если оплата прошла, мы получили заказ и свяжемся по доставке. Статус в ЮKassa может обновиться с небольшой задержкой.
+    </p>
+    <p id="order-id" class="mt-6 font-mono text-sm text-mute"></p>
+    <a href={base} class="mt-10 inline-flex rounded-full bg-accent px-6 py-3 text-sm font-bold text-ink">
+      На главную
+    </a>
+  </section>
+
+  <script define:vars={{ apiUrl }}>
+    const params = new URLSearchParams(window.location.search);
+    const orderId = params.get("orderId");
+    const idEl = document.getElementById("order-id");
+    const msgEl = document.getElementById("order-msg");
+    if (idEl && orderId) idEl.textContent = `Заказ ${orderId}`;
+    if (apiUrl && orderId) {
+      fetch(`${apiUrl.replace(/\/$/, "")}/orders/${encodeURIComponent(orderId)}`)
+        .then((r) => r.json())
+        .then((data) => {
+          if (!msgEl || !data?.status) return;
+          if (data.status === "paid") {
+            msgEl.textContent = "Оплата подтверждена. Готовим отправку.";
+          } else if (data.status === "pending_payment") {
+            msgEl.textContent = "Платёж ещё обрабатывается. Если деньги списались — статус обновится автоматически.";
+          } else if (data.status === "canceled") {
+            msgEl.textContent = "Оплата отменена. Можно оформить заказ снова.";
+          }
+        })
+        .catch(() => {});
+    }
+  </script>
+</Layout>

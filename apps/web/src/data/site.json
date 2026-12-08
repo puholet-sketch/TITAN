@@ -1,0 +1,14 @@
+{
+  "contacts": {
+    "phone": "",
+    "phoneDisplay": "",
+    "telegram": "",
+    "whatsapp": "",
+    "email": "",
+    "shipFrom": "Москва"
+  },
+  "payment": {
+    "provider": "yookassa",
+    "label": "Оплата картой · ЮKassa"
+  }
+}
