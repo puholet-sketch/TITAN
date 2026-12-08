@@ -1,10 +1,14 @@
+# Run on Lenovo only (port 3001). Samostroy already owns :8787 on the same host.
+# From ASUS: pwsh deploy/sync-to-lenovo.ps1
 services:
   api:
     build: ../apps/api
     container_name: titan-api
     restart: unless-stopped
     ports:
-      - "3001:3001"
+      - "127.0.0.1:3001:3001"
+    env_file:
+      - ../apps/api/.env
     environment:
       PORT: 3001
       PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-https://puholet-sketch.github.io/TITAN}
@@ -12,11 +16,3 @@ services:
       YOOKASSA_SECRET_KEY: ${YOOKASSA_SECRET_KEY:-}
       YOOKASSA_VAT_CODE: ${YOOKASSA_VAT_CODE:-1}
       YOOKASSA_SEND_RECEIPT: ${YOOKASSA_SEND_RECEIPT:-}
-
-  # tunnel:
-  #   image: cloudflare/cloudflared:latest
-  #   container_name: titan-tunnel
-  #   restart: unless-stopped
-  #   command: tunnel --no-autoupdate run --token ${CF_TUNNEL_TOKEN}
-  #   depends_on:
-  #     - api

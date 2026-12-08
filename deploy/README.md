@@ -1,45 +1,83 @@
-# Lenovo + Cloudflare — как держать оплату живой
+# TITAN API — Lenovo + Cloudflare
 
-Сообщение на checkout про `PUBLIC_API_URL` значит: витрина на GitHub Pages не знает, куда слать заказ. Нужен публичный HTTPS к API на этой Lenovo.
+Витрина на GitHub Pages не должна ходить в Docker на ASUS. API живёт на **Lenovo** (как СамоСтрой), публичный HTTPS — named Cloudflare Tunnel на домене `vzapare.ru`.
 
-## Уже поднято локально
+| | |
+|---|---|
+| Хост | Lenovo V15-IIL (`i5lenovo`), пользователь `sa` |
+| LAN | `192.168.1.39` · SSH key `%USERPROFILE%\.ssh\id_samostroy_lenovo` |
+| Репо на диске | `/home/sa/titan` |
+| API | `http://127.0.0.1:3001` (порт **не** 8787 — тот занят СамоСтрой) |
+| Health | `GET /health` → `{"ok":true,"service":"titan-api",…}` |
+| Публичный URL | **https://api-titan.vzapare.ru** |
+| UI | https://puholet-sketch.github.io/TITAN/ |
+| Туннель | тот же named `samostroy` / `ab87fe84-…` → ingress `api-titan.vzapare.ru` → `:3001` |
 
-```powershell
-# 1) API в Docker
-cd D:\projects\TITAN\deploy
-.\start-api.ps1
+## Архитектура
 
-# 2) Cloudflare quick tunnel (оставить окно открытым)
-.\start-tunnel.ps1
+```text
+[GitHub Pages — Astro]
+        │  PUBLIC_API_URL / optional public/api-config.json
+        ▼
+[https://api-titan.vzapare.ru] ──CF tunnel──► [Lenovo :3001 titan-api]
+        │
+        └── ЮKassa (если YOOKASSA_* в apps/api/.env)
 ```
 
-Скопируйте URL вида `https://….trycloudflare.com` и:
+СамоСтрой на том же хосте: `api.vzapare.ru` → `:8787`. Не смешивать порты и `.env`.
+
+## С ASUS: синхронизация и подъём (когда LAN SSH жив)
 
 ```powershell
-gh secret set PUBLIC_API_URL --repo puholet-sketch/TITAN --body "https://YOUR-SUBDOMAIN.trycloudflare.com"
+cd D:\projects\TITAN
+.\deploy\sync-to-lenovo.ps1
+# или вручную:
+# tar ... | ssh sa@192.168.1.39 "mkdir -p ~/titan && cd ~/titan && tar xf -"
+# ssh ... "cd ~/titan && docker compose -f deploy/docker-compose.yml up -d --build"
+```
+
+Проверка:
+
+```powershell
+ssh -i $env:USERPROFILE\.ssh\id_samostroy_lenovo sa@192.168.1.39 "curl -s http://127.0.0.1:3001/health"
+Invoke-RestMethod https://api-titan.vzapare.ru/health
+```
+
+Секрет Pages:
+
+```powershell
+gh secret set PUBLIC_API_URL --repo puholet-sketch/TITAN --body "https://api-titan.vzapare.ru"
 gh workflow run "Deploy GitHub Pages" --repo puholet-sketch/TITAN
 ```
 
-Проверка: `curl https://YOUR-SUBDOMAIN.trycloudflare.com/health`
+## Cloudflare (уже настроено в аккаунте)
 
-## Важно про quick tunnel
+| | |
+|---|---|
+| Account | `0d00d169f3cd37ff6d03bfd6e2803b05` |
+| Named tunnel | `samostroy` / `ab87fe84-9ecf-4e30-9d72-239959d7eb3e` |
+| Ingress | `api.vzapare.ru` → `:8787`; **`api-titan.vzapare.ru` → `:3001`** |
+| DNS | CNAME `api-titan` → `<tunnel-id>.cfargotunnel.com` (proxied) |
 
-- Бесплатно, **без домена**
-- URL **меняется** при каждом перезапуске `cloudflared`
-- Процесс должен **работать постоянно**, пока нужна оплата с сайта
-- Для продакшена: named tunnel + свой домен в Cloudflare (free plan)
+Отдельный connector для TITAN **не нужен**: тот же `cloudflared` на Lenovo (`samostroy-tunnel`) раздаёт оба hostname. После `docker compose up` API на `:3001` публичный URL оживает без нового systemd unit.
+
+Если когда‑нибудь понадобится отдельный tunnel `titan` — токен только в `~/.config/titan/cloudflared.env`, не в git.
 
 ## ЮKassa
 
-Без ключей `/health` отвечает `yookassa:false`, оплата вернёт 503.
+Без ключей `/health` отвечает `yookassa:false`, оплата → 503.
 
-Впишите в `apps/api/.env`:
+На сервере в `~/titan/apps/api/.env` (или env compose):
 
 ```env
 YOOKASSA_SHOP_ID=...
 YOOKASSA_SECRET_KEY=...
 ```
 
-Затем: `docker compose up -d --build` из этой папки.
+Webhook в кабинете: `https://api-titan.vzapare.ru/webhooks/yookassa`
 
-В кабинете ЮKassa webhook: `https://YOUR-API-HOST/webhooks/yookassa`
+## ASUS: чего здесь не делать
+
+- Не поднимать `titan-api` в Docker на ASUS.
+- Не гонять локальный quick tunnel (`*.trycloudflare.com`) для прод-оплаты.
+- `deploy/start-api.ps1` / `sync-to-lenovo.ps1` — обёртки **через SSH на Lenovo**, не локальный compose.

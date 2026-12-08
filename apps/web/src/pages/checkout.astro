@@ -16,7 +16,7 @@ const base = import.meta.env.BASE_URL;
 
     <div id="checkout-summary" class="mt-8 rounded-2xl border border-line bg-panel/70 p-5 text-sm"></div>
 
-    <form id="checkout-form" class="mt-8 space-y-4" data-api={apiUrl} data-base={base}>
+    <form id="checkout-form" class="mt-8 space-y-4" data-api={apiUrl} data-base={base} data-config={`${base}api-config.json`}>
       <label class="block text-sm">
         <span class="text-mute">Имя</span>
         <input required name="name" autocomplete="name" class="mt-1 w-full rounded-xl border border-line bg-ink px-4 py-3 outline-none focus:border-accent" />
@@ -37,12 +37,9 @@ const base = import.meta.env.BASE_URL;
         Перейти к оплате
       </button>
       <p id="checkout-status" class="text-sm text-mute"></p>
-      {!apiUrl && (
-        <p class="rounded-xl border border-line bg-panel/50 p-4 text-sm text-mute">
-          API ещё не подключен к витрине (`PUBLIC_API_URL`). Поднимите Docker API на Lenovo + Cloudflare Tunnel,
-          затем задайте URL в GitHub Actions secrets / env — и кнопка оплаты заработает.
-        </p>
-      )}
+      <p id="checkout-api-hint" class="rounded-xl border border-line bg-panel/50 p-4 text-sm text-mute hidden">
+        API URL ещё не задан. После подъёма контейнера на Lenovo витрина берёт адрес из `PUBLIC_API_URL` / `api-config.json`.
+      </p>
     </form>
   </section>
 
@@ -71,15 +68,37 @@ const base = import.meta.env.BASE_URL;
 
     const form = document.getElementById("checkout-form") as HTMLFormElement | null;
     const status = document.getElementById("checkout-status");
+    const hint = document.getElementById("checkout-api-hint");
+
+    async function resolveApiBase(): Promise<string> {
+      const baked = form?.dataset.api?.trim() || "";
+      if (baked) return baked.replace(/\/$/, "");
+      const cfgUrl = form?.dataset.config;
+      if (!cfgUrl) return "";
+      try {
+        const res = await fetch(cfgUrl, { cache: "no-store" });
+        if (!res.ok) return "";
+        const json = await res.json();
+        return String(json.apiBase || "").replace(/\/$/, "");
+      } catch {
+        return "";
+      }
+    }
+
+    resolveApiBase().then((api) => {
+      if (form && api) form.dataset.api = api;
+      if (!api) hint?.classList.remove("hidden");
+    });
+
     form?.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!items.length) {
         if (status) status.textContent = "Добавьте товар в корзину.";
         return;
       }
-      const api = form.dataset.api?.trim();
+      const api = (await resolveApiBase()) || form.dataset.api?.trim() || "";
       if (!api) {
-        if (status) status.textContent = "Оплата пока недоступна: не задан PUBLIC_API_URL.";
+        if (status) status.textContent = "Оплата пока недоступна: нет API URL.";
         return;
       }
       const data = new FormData(form);

@@ -10,8 +10,9 @@ v: 4
 
 ## Канон
 
-- Витрина: **Astro 5 static** → сначала GitHub Pages, потом домен + Cloudflare.
-- Бэк: **Docker на Lenovo** (заказы, остатки, лиды); наружу через CF Tunnel.
+- Витрина: **Astro 5 static** → GitHub Pages (`puholet-sketch.github.io/TITAN`).
+- Бэк: **Docker на Lenovo** `:3001` (`~/titan`); публично **https://api-titan.vzapare.ru** (тот же CF named tunnel, что СамоСтрой).
+- ASUS только sync/SSH; локальный titan Docker / quick tunnel — не использовать.
 - Каталог: JSON/shared-пакет; провайдер commerce сменный (mock → own API).
 - Бренд/копирайт TITAN — не клонировать чужие бренды/фото как свои.
 

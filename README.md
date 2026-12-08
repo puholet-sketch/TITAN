@@ -20,16 +20,22 @@ npm install
 npm run dev
 ```
 
-## API (локально / Docker)
+## API (Lenovo + Cloudflare)
+
+Прод-API **не** поднимать на ASUS. Паттерн как у СамоСтрой:
+
+- Docker на Lenovo (`sa@192.168.1.39`, каталог `~/titan`, порт **3001**)
+- Публичный HTTPS: **https://api-titan.vzapare.ru** (named CF tunnel)
+- С ASUS: `pwsh deploy/sync-to-lenovo.ps1` (нужен LAN SSH)
+
+Локальная разработка API:
 
 ```bash
 cp apps/api/.env.example apps/api/.env   # shopId + secret ЮKassa
 cd apps/api && npm install && npm run dev
-# или
-cd deploy && docker compose up -d --build
 ```
 
-Оплата: `docs/payments-yookassa.md`
+Подробности: `deploy/README.md` · оплата: `docs/payments-yookassa.md`
 
 ## Ассортимент v1
 
