@@ -61,7 +61,7 @@ app.post("/orders", async (req, reply) => {
   }
 
   const orderId = `ord_${Date.now()}`;
-  const description = `TITAN ${priced.lines.map((l) => `${l.name}×${l.qty}`).join(", ")}`;
+  const description = `TITANBAG ${priced.lines.map((l) => `${l.name}×${l.qty}`).join(", ")}`;
   const returnUrl = `${siteUrl}/order/success/?orderId=${encodeURIComponent(orderId)}`;
 
   let payment;

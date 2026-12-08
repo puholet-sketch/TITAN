@@ -2,16 +2,16 @@
   "v": 4,
   "updated": "2026-12-08",
   "status": "api-live-on-lenovo",
-  "goal": "TITAN API on Lenovo via CF api-titan.vzapare.ru",
-  "next": "add YOOKASSA keys",
+  "goal": "TITANBAG API on Lenovo via CF api-titan.vzapare.ru",
+  "next": "Add YOOKASSA keys; optional exclude 192.168.1.0/24 from Amnezia",
   "blockers": [
-    "yookassa empty",
-    "AmneziaVPN breaks IPv4 LAN"
+    "YOOKASSA empty",
+    "AmneziaVPN on ASUS breaks IPv4 LAN (use ssh lenovo-v6 / sync-to-lenovo.ps1 IPv6)"
   ],
   "hot_files": [
+    "deploy/lenovo-access.md",
     "deploy/sync-to-lenovo.ps1",
     "deploy/README.md",
-    "deploy/docker-compose.yml",
     "apps/api/.env"
   ]
 }

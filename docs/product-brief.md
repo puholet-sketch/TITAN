@@ -1,6 +1,6 @@
-# Ассортимент v1 (референс → TITAN SKU)
+# Ассортимент v1 (референс → TITANBAG SKU)
 
-| # | Референс | TITAN working name | Роль |
+| # | Референс | TITANBAG working name | Роль |
 |---|---|---|---|
 | 1 | Rework Toshi Sling 6L V2 (~$109) | **Orbit Sling 6L** | Городской слинг, быстрый доступ |
 | 2 | Rework Toshi Pack 20L V2 (~$214) | **Commute Pack 20L** | Ежедневный городской рюкзак + ноут |

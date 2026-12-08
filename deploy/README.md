@@ -1,4 +1,4 @@
-# TITAN API — Lenovo + Cloudflare
+# TITANBAG API — Lenovo + Cloudflare
 
 Витрина на GitHub Pages не должна ходить в Docker на ASUS. API живёт на **Lenovo** (как СамоСтрой), публичный HTTPS — named Cloudflare Tunnel на домене `vzapare.ru`.
 
@@ -60,7 +60,7 @@ gh workflow run "Deploy GitHub Pages" --repo puholet-sketch/TITAN
 | Ingress | `api.vzapare.ru` → `:8787`; **`api-titan.vzapare.ru` → `:3001`** |
 | DNS | CNAME `api-titan` → `<tunnel-id>.cfargotunnel.com` (proxied) |
 
-Отдельный connector для TITAN **не нужен**: тот же `cloudflared` на Lenovo (`samostroy-tunnel`) раздаёт оба hostname. После `docker compose up` API на `:3001` публичный URL оживает без нового systemd unit.
+Отдельный connector для TITANBAG **не нужен**: тот же `cloudflared` на Lenovo (`samostroy-tunnel`) раздаёт оба hostname. После `docker compose up` API на `:3001` публичный URL оживает без нового systemd unit.
 
 Если когда‑нибудь понадобится отдельный tunnel `titan` — токен только в `~/.config/titan/cloudflared.env`, не в git.
 

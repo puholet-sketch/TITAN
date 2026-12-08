@@ -1,4 +1,4 @@
-# TITAN
+# TITANBAG
 
 Премиум-витрина городского carry (слинг / daily pack / travel pack).
 
@@ -45,4 +45,4 @@ cd apps/api && npm install && npm run dev
 | Commute Pack 20L | ежедневный рюкзак |
 | Transit Pack 28L | travel / carry-on |
 
-Референсы форм-фактора: Rework Toshi Sling/Pack, Aer Travel Pack 3 Small — брендинг и контент TITAN собственные.
+Референсы форм-фактора: Rework Toshi Sling/Pack, Aer Travel Pack 3 Small — брендинг и контент TITANBAG собственные.
