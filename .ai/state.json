@@ -1,16 +1,16 @@
 {
-  "status": "yookassa-wired",
+  "status": "api-tunnel-live",
   "goal": "Premium TITAN bag storefront: Astro static + Docker API on Lenovo",
-  "next": "Get phone/TG/email + YooKassa keys + CF tunnel; set PUBLIC_API_URL secret",
+  "next": "Add YOOKASSA keys; keep cloudflared running; later named tunnel + domain",
   "blockers": [
-    "Need contacts (phone/TG/email)",
-    "Need YOOKASSA_SHOP_ID/SECRET + public API URL"
+    "YOOKASSA_SHOP_ID/SECRET still empty",
+    "Quick tunnel URL ephemeral — process must stay up"
   ],
   "hot_files": [
-    "apps/api/src/yookassa.js",
-    "apps/web/src/pages/checkout.astro",
-    "apps/web/src/data/site.json",
-    "docs/payments-yookassa.md"
+    "deploy/README.md",
+    "deploy/start-api.ps1",
+    "deploy/start-tunnel.ps1",
+    "apps/api/.env"
   ],
-  "updated": "2026-12-08T09:30:00+03:00"
+  "updated": "2026-12-08T10:52:00+03:00"
 }

@@ -5,6 +5,9 @@ dist/
 .env.*
 !.env.example
 apps/api/.env
+deploy/bin/
+*.exe
+
 
 *.log
 .astro/
