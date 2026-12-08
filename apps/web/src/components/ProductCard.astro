@@ -1,0 +1,41 @@
+---
+import { formatRub } from "../lib/catalog";
+import type { Product } from "../lib/types";
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<article class="group relative overflow-hidden rounded-3xl border border-line bg-panel/80 transition hover:border-accent/50">
+  <a href={`${base}products/${product.slug}`} class="block">
+    <div class="relative aspect-[4/5] overflow-hidden bg-panel-2">
+      <img
+        src={product.image}
+        alt={product.name}
+        class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
+        loading="lazy"
+      />
+      <span class="absolute left-4 top-4 rounded-full bg-ink/70 px-3 py-1 text-xs tracking-wide backdrop-blur">
+        {product.badge}
+      </span>
+    </div>
+    <div class="space-y-2 p-5">
+      <p class="text-xs uppercase tracking-[0.2em] text-mute">{product.categoryLabel} · {product.volumeL}L</p>
+      <h3 class="font-display text-xl">{product.name}</h3>
+      <p class="text-sm text-mute line-clamp-2">{product.short}</p>
+      <div class="flex items-end justify-between pt-2">
+        <div>
+          <p class="text-lg font-semibold">{formatRub(product.priceRub)}</p>
+          {product.compareAtRub && (
+            <p class="text-xs text-mute line-through">{formatRub(product.compareAtRub)}</p>
+          )}
+        </div>
+        <span class="text-sm text-accent">Смотреть →</span>
+      </div>
+    </div>
+  </a>
+</article>

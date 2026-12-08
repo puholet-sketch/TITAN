@@ -1,0 +1,16 @@
+{
+  "status": "scaffold-ready",
+  "goal": "Premium TITAN bag storefront: Astro static + Docker API on Lenovo",
+  "next": "Answer business questions → polish visuals / real prices / contacts → GH Pages",
+  "blockers": [
+    "Confirm: own brand vs resale, RU prices, checkout path, accent tone, contacts"
+  ],
+  "hot_files": [
+    "docs/architecture.md",
+    "apps/web/src/pages/index.astro",
+    "apps/web/src/data/catalog.json",
+    "deploy/docker-compose.yml",
+    "apps/api/src/index.js"
+  ],
+  "updated": "2026-12-08T01:12:00+03:00"
+}

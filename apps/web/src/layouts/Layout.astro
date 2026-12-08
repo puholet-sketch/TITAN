@@ -1,0 +1,110 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "TITAN — городской carry",
+  description = "Orbit Sling, Commute Pack и Transit Pack. Три формы одной системы.",
+} = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="mesh">
+    <header class="sticky top-0 z-40 border-b border-line/70 bg-ink/75 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-6">
+        <a href={base} class="font-display text-xl font-extrabold tracking-[0.18em] md:text-2xl">TITAN</a>
+        <nav class="hidden items-center gap-6 text-sm text-mute md:flex">
+          <a class="hover:text-paper" href={`${base}#lineup`}>Линейка</a>
+          <a class="hover:text-paper" href={`${base}catalog`}>Каталог</a>
+          <a class="hover:text-paper" href={`${base}#why`}>Почему</a>
+          <a class="hover:text-paper" href={`${base}checkout`}>Заказ</a>
+        </nav>
+        <button
+          id="cart-open"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-2 text-sm hover:border-accent"
+          aria-label="Открыть корзину"
+        >
+          <span>Корзина</span>
+          <span id="cart-count" class="rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-ink">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="mt-24 border-t border-line/70 bg-panel/60">
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-[1.2fr_1fr_1fr] md:px-6">
+        <div>
+          <p class="font-display text-2xl tracking-[0.16em]">TITAN</p>
+          <p class="mt-3 max-w-sm text-sm text-mute">
+            Технический городской carry. Витрина на статике, заказы — через наш API на домашнем сервере.
+          </p>
+        </div>
+        <div class="text-sm text-mute">
+          <p class="mb-2 text-paper">Каталог</p>
+          <a class="block hover:text-paper" href={`${base}products/orbit-sling-6l`}>Orbit Sling 6L</a>
+          <a class="block hover:text-paper" href={`${base}products/commute-pack-20l`}>Commute Pack 20L</a>
+          <a class="block hover:text-paper" href={`${base}products/transit-pack-28l`}>Transit Pack 28L</a>
+        </div>
+        <div class="text-sm text-mute">
+          <p class="mb-2 text-paper">Контакты</p>
+          <p>Telegram / WhatsApp — подключим после подтверждения</p>
+          <p class="mt-2">Доставка по РФ · примерка по договорённости</p>
+        </div>
+      </div>
+    </footer>
+
+    <aside
+      id="cart-drawer"
+      class="fixed inset-y-0 right-0 z-50 w-full max-w-md translate-x-full border-l border-line bg-panel shadow-2xl transition-transform duration-300"
+      aria-hidden="true"
+    >
+      <div class="flex h-full flex-col">
+        <div class="flex items-center justify-between border-b border-line px-5 py-4">
+          <h2 class="font-display text-xl">Корзина</h2>
+          <button id="cart-close" type="button" class="text-mute hover:text-paper">Закрыть</button>
+        </div>
+        <div id="cart-items" class="flex-1 space-y-4 overflow-auto px-5 py-4"></div>
+        <div class="border-t border-line px-5 py-4">
+          <div class="mb-4 flex items-center justify-between text-sm">
+            <span class="text-mute">Итого</span>
+            <strong id="cart-total">0 ₽</strong>
+          </div>
+          <a
+            href={`${base}checkout`}
+            class="block rounded-full bg-accent px-4 py-3 text-center text-sm font-bold text-ink hover:brightness-110"
+          >
+            Оформить заказ
+          </a>
+        </div>
+      </div>
+    </aside>
+    <div id="cart-backdrop" class="fixed inset-0 z-40 hidden bg-black/50"></div>
+
+    <script>
+      import "../scripts/cart.ts";
+    </script>
+  </body>
+</html>

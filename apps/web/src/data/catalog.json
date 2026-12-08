@@ -1,0 +1,96 @@
+{
+  "brand": {
+    "name": "TITAN",
+    "tagline": "Городской carry без компромиссов",
+    "lead": "Три формы. Одна система. Слинг, ежедневный рюкзак и travel-pack — собранные под ритм города и коротких выездов."
+  },
+  "products": [
+    {
+      "id": "orbit-sling-6l",
+      "slug": "orbit-sling-6l",
+      "name": "Orbit Sling 6L",
+      "category": "sling",
+      "categoryLabel": "Слинг",
+      "priceRub": 12990,
+      "compareAtRub": null,
+      "volumeL": 6,
+      "weightG": 460,
+      "badge": "EDC",
+      "short": "Быстрый городской слинг: всё важное — на одно движение молнии.",
+      "description": "Orbit держит телефон, бутылку, планшет до 11\" и мелочь в отдельных карманах. Мягкий ремень, верхняя ручка и внешние точки крепления — для дня, когда сумка должна исчезать на фоне города.",
+      "highlights": [
+        "Карман под iPad 11\" / Switch",
+        "Бутылка до Ø 8.5 см",
+        "Скрытый карман под трекер",
+        "Съёмные compression-ремни",
+        "Weather-resistant shell"
+      ],
+      "specs": {
+        "Размеры": "20 × 29 × 10 см",
+        "Объём": "6 л",
+        "Вес": "от 460 г",
+        "Материал": "технический nylon / X-Pac vibe"
+      },
+      "image": "products/orbit-sling.jpg",
+      "accent": "#7C9CFF"
+    },
+    {
+      "id": "commute-pack-20l",
+      "slug": "commute-pack-20l",
+      "name": "Commute Pack 20L",
+      "category": "backpack",
+      "categoryLabel": "Рюкзак",
+      "priceRub": 24990,
+      "compareAtRub": null,
+      "volumeL": 20,
+      "weightG": 1050,
+      "badge": "DAILY",
+      "short": "Ежедневный 20L с боковым доступом и отсеком под два устройства.",
+      "description": "Commute — чистый городской силуэт: clam-shell, боковой карман с двух сторон, laptop до 16\", luggage pass-through. Собран так, чтобы выглядеть спокойно и работать агрессивно в метро и офисе.",
+      "highlights": [
+        "Ambidextrous side access",
+        "Clam-shell main",
+        "Laptop до 16\" × 2 слота",
+        "Luggage pass-through",
+        "Скрытый трекер-карман"
+      ],
+      "specs": {
+        "Размеры": "46 × 29.5 × 15 см",
+        "Объём": "20 л",
+        "Вес": "от 1.05 кг",
+        "Материал": "840D / X-Pac vibe"
+      },
+      "image": "products/commute-pack.jpg",
+      "accent": "#E8E4DF"
+    },
+    {
+      "id": "transit-pack-28l",
+      "slug": "transit-pack-28l",
+      "name": "Transit Pack 28L",
+      "category": "travel",
+      "categoryLabel": "Travel",
+      "priceRub": 29990,
+      "compareAtRub": 34990,
+      "volumeL": 28,
+      "weightG": 1640,
+      "badge": "TRAVEL",
+      "short": "Carry-on travel pack: lay-flat упаковка, компрессия, ноут до 16\".",
+      "description": "Transit закрывает one-bag на 2–4 дня. Lay-flat основное отделение, compression с магнитами, load lifters и ручки со всех сторон. Пропускаете карусель — идёте сразу в город.",
+      "highlights": [
+        "Lay-flat main compartment",
+        "Compression + load lifters",
+        "Laptop до 16\"",
+        "Lockable zippers",
+        "Luggage pass-through"
+      ],
+      "specs": {
+        "Размеры": "48 × 33 × 19 см",
+        "Объём": "28 л",
+        "Вес": "~1.64 кг",
+        "Материал": "X-Pac sailcloth vibe"
+      },
+      "image": "products/transit-pack.jpg",
+      "accent": "#C4A574"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { products, getProduct, formatRub } from "../../lib/catalog";
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug } }));
+}
+
+const { slug } = Astro.params;
+const product = getProduct(slug!);
+if (!product) {
+  return Astro.redirect("../catalog");
+}
+const others = products.filter((p) => p.id !== product.id);
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout title={`${product.name} — TITAN`} description={product.short}>
+  <section class="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-2 md:px-6 md:py-16">
+    <div class="relative overflow-hidden rounded-[2rem] border border-line bg-panel-2">
+      <img src={product.image} alt={product.name} class="aspect-[4/5] w-full object-cover" />
+    </div>
+    <div>
+      <p class="text-xs uppercase tracking-[0.25em] text-mute">{product.categoryLabel} · {product.badge}</p>
+      <h1 class="font-display mt-3 text-4xl md:text-5xl">{product.name}</h1>
+      <div class="mt-4 flex items-baseline gap-3">
+        <p class="text-2xl font-semibold">{formatRub(product.priceRub)}</p>
+        {product.compareAtRub && (
+          <p class="text-sm text-mute line-through">{formatRub(product.compareAtRub)}</p>
+        )}
+      </div>
+      <p class="mt-6 text-mute">{product.description}</p>
+
+      <ul class="mt-8 space-y-2 text-sm">
+        {product.highlights.map((h) => (
+          <li class="flex gap-2">
+            <span class="text-accent">▸</span>
+            <span>{h}</span>
+          </li>
+        ))}
+      </ul>
+
+      <button
+        type="button"
+        class="mt-8 w-full rounded-full bg-accent px-6 py-3 text-sm font-bold text-ink hover:brightness-110 md:w-auto"
+        data-add-cart
+        data-id={product.id}
+        data-name={product.name}
+        data-price={product.priceRub}
+        data-image={product.image}
+      >
+        В корзину
+      </button>
+
+      <dl class="mt-10 grid grid-cols-2 gap-4 border-t border-line pt-6 text-sm">
+        {Object.entries(product.specs).map(([k, v]) => (
+          <div>
+            <dt class="text-mute">{k}</dt>
+            <dd class="mt-1">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-20 md:px-6">
+    <h2 class="font-display text-2xl">Ещё из линейки</h2>
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+      {others.map((p) => (
+        <a
+          href={`${base}products/${p.slug}`}
+          class="flex items-center gap-4 rounded-2xl border border-line bg-panel/70 p-3 hover:border-accent/40"
+        >
+          <img src={p.image} alt="" class="h-20 w-20 rounded-xl object-cover" />
+          <div>
+            <p class="font-display text-lg">{p.name}</p>
+            <p class="text-sm text-mute">{formatRub(p.priceRub)}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>

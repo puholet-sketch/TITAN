@@ -1,0 +1,16 @@
+{
+  "name": "@titan/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "fastify": "^5.2.1",
+    "@fastify/cors": "^10.0.2",
+    "pg": "^8.13.3",
+    "zod": "^3.24.2"
+  }
+}

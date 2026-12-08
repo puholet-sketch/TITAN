@@ -1,0 +1,36 @@
+services:
+  api:
+    build: ../apps/api
+    container_name: titan-api
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      # DATABASE_URL: postgres://titan:titan@db:5432/titan
+    # depends_on:
+    #   - db
+
+  # db:
+  #   image: postgres:16-alpine
+  #   container_name: titan-db
+  #   restart: unless-stopped
+  #   environment:
+  #     POSTGRES_USER: titan
+  #     POSTGRES_PASSWORD: titan
+  #     POSTGRES_DB: titan
+  #   volumes:
+  #     - titan_pg:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+
+  # tunnel:
+  #   image: cloudflare/cloudflared:latest
+  #   container_name: titan-tunnel
+  #   restart: unless-stopped
+  #   command: tunnel --no-autoupdate run --token ${CF_TUNNEL_TOKEN}
+  #   depends_on:
+  #     - api
+
+# volumes:
+#   titan_pg:

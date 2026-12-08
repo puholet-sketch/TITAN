@@ -1,0 +1,109 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { brand, products, formatRub } from "../lib/catalog";
+
+const hero = products[1];
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout>
+  <section class="relative overflow-hidden grain">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-20 pt-14 md:grid-cols-[1.05fr_0.95fr] md:px-6 md:pt-20">
+      <div>
+        <p class="rise text-xs uppercase tracking-[0.35em] text-accent">{brand.name} · SYSTEM 01</p>
+        <h1 class="rise rise-delay-1 font-display mt-4 max-w-xl text-5xl font-extrabold leading-[0.95] md:text-7xl">
+          {brand.tagline}
+        </h1>
+        <p class="rise rise-delay-2 mt-6 max-w-lg text-base text-mute md:text-lg">
+          {brand.lead}
+        </p>
+        <div class="rise rise-delay-3 mt-8 flex flex-wrap gap-3">
+          <a
+            href={`${base}#lineup`}
+            class="rounded-full bg-accent px-6 py-3 text-sm font-bold text-ink hover:brightness-110"
+          >
+            Смотреть линейку
+          </a>
+          <a
+            href={`${base}products/${hero.slug}`}
+            class="rounded-full border border-line px-6 py-3 text-sm text-paper hover:border-accent"
+          >
+            {hero.name} — {formatRub(hero.priceRub)}
+          </a>
+        </div>
+        <dl class="rise rise-delay-3 mt-10 grid grid-cols-3 gap-4 border-t border-line/70 pt-6 text-sm">
+          <div>
+            <dt class="text-mute">SKU</dt>
+            <dd class="mt-1 font-display text-2xl">3</dd>
+          </div>
+          <div>
+            <dt class="text-mute">Объёмы</dt>
+            <dd class="mt-1 font-display text-2xl">6–28L</dd>
+          </div>
+          <div>
+            <dt class="text-mute">Фокус</dt>
+            <dd class="mt-1 font-display text-2xl">EDC</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="relative">
+        <div class="absolute -inset-8 rounded-full bg-accent-2/20 blur-3xl"></div>
+        <img
+          src={hero.image}
+          alt={hero.name}
+          class="float-y relative z-10 mx-auto w-full max-w-md glow-ring rounded-[2rem] object-cover"
+        />
+        <div class="absolute -bottom-4 left-4 z-20 rounded-2xl border border-line bg-panel/90 px-4 py-3 backdrop-blur md:left-8">
+          <p class="text-xs uppercase tracking-[0.2em] text-mute">Hero pick</p>
+          <p class="font-display text-lg">{hero.name}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lineup" class="mx-auto max-w-6xl px-4 py-16 md:px-6">
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-[0.3em] text-mute">Линейка</p>
+        <h2 class="font-display mt-2 text-3xl md:text-4xl">Три формы одной системы</h2>
+      </div>
+      <a href={`${base}catalog`} class="text-sm text-accent hover:underline">Весь каталог →</a>
+    </div>
+    <div class="grid gap-6 md:grid-cols-3">
+      {products.map((p) => <ProductCard product={p} />)}
+    </div>
+  </section>
+
+  <section id="why" class="border-y border-line/70 bg-panel/40">
+    <div class="mx-auto grid max-w-6xl gap-8 px-4 py-16 md:grid-cols-3 md:px-6">
+      <article>
+        <p class="font-display text-accent">01</p>
+        <h3 class="mt-2 font-display text-xl">Быстрый доступ</h3>
+        <p class="mt-2 text-sm text-mute">Боковые карманы, clam-shell, организация без «чёрной дыры».</p>
+      </article>
+      <article>
+        <p class="font-display text-accent">02</p>
+        <h3 class="mt-2 font-display text-xl">Город + travel</h3>
+        <p class="mt-2 text-sm text-mute">От 6L на день до 28L carry-on — одна эстетика, разные миссии.</p>
+      </article>
+      <article>
+        <p class="font-display text-accent">03</p>
+        <h3 class="mt-2 font-display text-xl">Честный checkout</h3>
+        <p class="mt-2 text-sm text-mute">Сначала витрина на Pages. Заказы уходят на ваш Docker-API.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-20 md:px-6">
+    <div class="overflow-hidden rounded-[2rem] border border-line bg-gradient-to-br from-panel to-panel-2 p-8 md:p-12">
+      <p class="text-xs uppercase tracking-[0.3em] text-accent">Next step</p>
+      <h2 class="font-display mt-3 max-w-2xl text-3xl md:text-5xl">Соберите заказ за минуту</h2>
+      <p class="mt-4 max-w-xl text-mute">Корзина уже работает локально. На checkout — форма лида; позже подключим оплату и остатки с Lenovo.</p>
+      <a href={`${base}checkout`} class="mt-8 inline-flex rounded-full bg-paper px-6 py-3 text-sm font-bold text-ink">
+        Перейти к оформлению
+      </a>
+    </div>
+  </section>
+</Layout>
