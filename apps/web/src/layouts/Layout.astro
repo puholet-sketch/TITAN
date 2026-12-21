@@ -6,11 +6,13 @@ import { brand } from "../lib/catalog";
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const {
   title = `${brand.name} — городской carry`,
   description = "Orbit Sling, Commute Pack и Transit Pack. Три формы одной системы.",
+  noindex = false,
 } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const { contacts } = site;
@@ -22,6 +24,7 @@ const { contacts } = site;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : null}
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,6 +43,7 @@ const { contacts } = site;
           <a class="hover:text-paper" href={`${base}catalog`}>Каталог</a>
           <a class="hover:text-paper" href={`${base}#why`}>Почему</a>
           <a class="hover:text-paper" href={`${base}checkout`}>Заказ</a>
+          <a class="hover:text-paper" href={`${base}guide/tax`}>Для коллег</a>
         </nav>
         <button
           id="cart-open"
@@ -70,6 +74,8 @@ const { contacts } = site;
           <a class="block hover:text-paper" href={`${base}products/orbit-sling-6l`}>Orbit Sling 6L</a>
           <a class="block hover:text-paper" href={`${base}products/commute-pack-20l`}>Commute Pack 20L</a>
           <a class="block hover:text-paper" href={`${base}products/transit-pack-28l`}>Transit Pack 28L</a>
+          <p class="mb-2 mt-4 text-paper">Для коллег</p>
+          <a class="block hover:text-paper" href={`${base}guide/tax`}>Бизнес: ИП, налоги, отчётность</a>
         </div>
         <div class="text-sm text-mute">
           <p class="mb-2 text-paper">Контакты</p>

@@ -1,0 +1,260 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const base = import.meta.env.BASE_URL;
+
+const toc = [
+  { id: "form", label: "1. ИП или ООО" },
+  { id: "regime", label: "2. Налоговый режим" },
+  { id: "okved", label: "3. ОКВЭД" },
+  { id: "reporting", label: "4. Отчётность" },
+  { id: "scheme", label: "5. Схема «сумки онлайн»" },
+  { id: "summary", label: "Итог" },
+];
+---
+
+<Layout
+  title="Как оформить онлайн-продажу сумок: ИП, УСН, ОКВЭД — TITANBAG"
+  description="Памятка для коллег: ИП или ООО, налоговый режим, ОКВЭД, отчётность для онлайн-продажи сумок."
+  noindex
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 md:px-6 md:py-16">
+    <p class="text-xs uppercase tracking-[0.3em] text-accent">Для коллег · Бизнес</p>
+    <h1 class="font-display mt-3 text-3xl font-extrabold leading-tight md:text-5xl">
+      Регистрация и налоги для онлайн-продажи сумок
+    </h1>
+    <p class="mt-4 max-w-2xl text-mute">
+      Как оформить продажи через доставку и маркетплейсы: ИП или ООО, режим налогообложения, ОКВЭД, отчётность —
+      и что проще и дешевле всего.
+    </p>
+
+    <div class="mt-8 rounded-2xl border border-amber-400/40 bg-amber-400/10 p-4 text-sm text-paper md:p-5" role="note">
+      <p class="font-bold text-amber-300">Важно: не налоговая консультация</p>
+      <p class="mt-1 text-mute">
+        Ставки и лимиты — из знаний автора, не из проверенных источников. Перед регистрацией сверьте всё с ФНС или
+        бухгалтером: в 2026 году есть изменения по НДС для УСН.
+      </p>
+    </div>
+
+    <div class="mt-6 rounded-2xl border border-accent/40 bg-accent/10 p-4 md:p-5">
+      <p class="text-sm text-paper">
+        <strong class="text-accent">Коротко:</strong>
+        <strong>ИП на УСН</strong> (без сотрудников) почти всегда самый простой и дешёвый вариант для старта.
+      </p>
+    </div>
+
+    <nav aria-label="Оглавление" class="mt-8 rounded-2xl border border-line bg-panel/70 p-4 md:p-5">
+      <p class="mb-2 text-xs uppercase tracking-[0.25em] text-mute">Оглавление</p>
+      <ul class="grid gap-1 text-sm sm:grid-cols-2">
+        {toc.map((t) => (
+          <li>
+            <a class="text-paper hover:text-accent" href={`#${t.id}`}>{t.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <section id="form" class="mt-14 scroll-mt-24">
+      <h2 class="font-display text-2xl md:text-3xl">1. Форма: ИП или ООО</h2>
+      <div class="mt-5 overflow-x-auto rounded-2xl border border-line">
+        <table class="w-full min-w-[640px] border-collapse text-left text-sm">
+          <thead class="bg-panel-2 text-paper">
+            <tr>
+              <th class="w-28 border-b border-line px-4 py-3"></th>
+              <th class="border-b border-line px-4 py-3">ИП</th>
+              <th class="border-b border-line px-4 py-3">ООО</th>
+            </tr>
+          </thead>
+          <tbody class="align-top text-mute">
+            <tr class="border-b border-line">
+              <th class="px-4 py-3 text-paper">Плюсы</th>
+              <td class="px-4 py-3">
+                Регистрация 1–3 дня, почти бесплатно. Меньше отчётов. Деньги со счёта можно снимать без дивидендного
+                налога.
+              </td>
+              <td class="px-4 py-3">
+                Ответственность уставным капиталом. Проще продать бизнес или привлечь партнёра. Выше доверие у B2B.
+              </td>
+            </tr>
+            <tr>
+              <th class="px-4 py-3 text-paper">Минусы</th>
+              <td class="px-4 py-3">
+                Отвечаешь всем личным имуществом. Фиксированные взносы платишь всегда.
+              </td>
+              <td class="px-4 py-3">
+                Нужен учёт, лучше бухгалтер. Вывод денег через зарплату/дивиденды (НДФЛ). Дороже в обслуживании.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-sm text-paper">
+        <strong class="text-accent">Рекомендация:</strong> ИП, пока нет партнёров, инвесторов и крупных B2B-контрактов;
+        ООО можно открыть позже.
+      </p>
+    </section>
+
+    <section id="regime" class="mt-14 scroll-mt-24">
+      <h2 class="font-display text-2xl md:text-3xl">2. Режим налогообложения</h2>
+      <div class="mt-5 overflow-x-auto rounded-2xl border border-line">
+        <table class="w-full min-w-[640px] border-collapse text-left text-sm">
+          <thead class="bg-panel-2 text-paper">
+            <tr>
+              <th class="w-56 border-b border-line px-4 py-3">Режим</th>
+              <th class="border-b border-line px-4 py-3">Что важно</th>
+            </tr>
+          </thead>
+          <tbody class="align-top text-mute">
+            <tr class="border-b border-line">
+              <th class="px-4 py-3 text-paper">УСН «Доходы» 6%</th>
+              <td class="px-4 py-3">
+                Основной вариант (в регионах ставка бывает ниже). Налог можно уменьшить на страховые взносы (ИП без
+                сотрудников — до 100%).
+              </td>
+            </tr>
+            <tr class="border-b border-line">
+              <th class="px-4 py-3 text-paper">УСН «Доходы − расходы» 15%</th>
+              <td class="px-4 py-3">
+                Выгоднее, если расходы больше ~60% выручки (закупка/производство, комиссия маркетплейса, логистика,
+                реклама). Минимальный налог — 1% от выручки.
+              </td>
+            </tr>
+            <tr class="border-b border-line">
+              <th class="px-4 py-3 text-paper">НПД (самозанятый)</th>
+              <td class="px-4 py-3">Не для перепродажи; только свои изделия; лимит ~2,4 млн ₽/год.</td>
+            </tr>
+            <tr class="border-b border-line">
+              <th class="px-4 py-3 text-paper">Патент</th>
+              <td class="px-4 py-3">Для интернет-торговли обычно не подходит.</td>
+            </tr>
+            <tr class="border-b border-line">
+              <th class="px-4 py-3 text-paper">ОСНО (НДС 20%)</th>
+              <td class="px-4 py-3">Только если крупные клиенты требуют НДС.</td>
+            </tr>
+            <tr>
+              <th class="px-4 py-3 text-paper">АУСН</th>
+              <td class="px-4 py-3">Не во всех регионах, ограничения по банкам и обороту.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-5 rounded-2xl border border-line bg-panel/70 p-4 text-sm md:p-5">
+        <p class="font-bold text-paper">НДС на УСН</p>
+        <p class="mt-1 text-mute">
+          С 2025 года платят при доходе выше порога: 2025 — 60 млн ₽; 2026 — 20 млн ₽; дальше порог снижается.
+          Растущему бизнесу стоит закладывать НДС в цену.
+        </p>
+      </div>
+    </section>
+
+    <section id="okved" class="mt-14 scroll-mt-24">
+      <h2 class="font-display text-2xl md:text-3xl">3. ОКВЭД</h2>
+      <ul class="mt-5 space-y-2 text-sm text-mute">
+        <li>
+          <strong class="text-paper">Основной:</strong>
+          <span class="font-mono text-accent">47.91.2</span> — розничная торговля через интернет.
+        </li>
+        <li>
+          <strong class="text-paper">Дополнительные:</strong>
+          <span class="font-mono text-accent">47.91.3</span>;
+          <span class="font-mono text-accent">47.72.2</span>;
+          <span class="font-mono text-accent">46.49</span>;
+          <span class="font-mono text-accent">15.12</span> (производство сумок/рюкзаков, если шьёшь сам);
+          <span class="font-mono text-accent">52.29</span>;
+          <span class="font-mono text-accent">73.11</span>.
+        </li>
+      </ul>
+    </section>
+
+    <section id="reporting" class="mt-14 scroll-mt-24">
+      <h2 class="font-display text-2xl md:text-3xl">4. Отчётность</h2>
+      <p class="mt-2 text-sm text-mute">ИП, УСН, без сотрудников.</p>
+      <div class="mt-5 overflow-x-auto rounded-2xl border border-line">
+        <table class="w-full min-w-[560px] border-collapse text-left text-sm">
+          <thead class="bg-panel-2 text-paper">
+            <tr>
+              <th class="border-b border-line px-4 py-3">Что</th>
+              <th class="border-b border-line px-4 py-3">Срок</th>
+            </tr>
+          </thead>
+          <tbody class="align-top text-mute">
+            <tr class="border-b border-line">
+              <td class="px-4 py-3 text-paper">Декларация УСН</td>
+              <td class="px-4 py-3">Раз в год, до 25 апреля</td>
+            </tr>
+            <tr class="border-b border-line">
+              <td class="px-4 py-3 text-paper">Налог за год</td>
+              <td class="px-4 py-3">До 28 апреля</td>
+            </tr>
+            <tr class="border-b border-line">
+              <td class="px-4 py-3 text-paper">Авансовые платежи</td>
+              <td class="px-4 py-3">По кварталам до 28 числа (апрель, июль, октябрь)</td>
+            </tr>
+            <tr class="border-b border-line">
+              <td class="px-4 py-3 text-paper">Уведомление об исчисленных налогах</td>
+              <td class="px-4 py-3">До 25 числа перед авансом</td>
+            </tr>
+            <tr class="border-b border-line">
+              <td class="px-4 py-3 text-paper">Страховые взносы ИП: фиксированная часть</td>
+              <td class="px-4 py-3">~57 тыс. ₽/год (проверить сумму на 2026) — до 31 декабря</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 text-paper">Страховые взносы ИП: +1% с дохода свыше 300 тыс. ₽</td>
+              <td class="px-4 py-3">До 1 июля следующего года</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="mt-5 list-disc space-y-2 pl-5 text-sm text-mute">
+        <li>КУДиР вести обязательно, в налоговую не сдавать.</li>
+        <li>С сотрудниками добавляются: РСВ, 6-НДФЛ, ЕФС-1 и др.</li>
+      </ul>
+    </section>
+
+    <section id="scheme" class="mt-14 scroll-mt-24">
+      <h2 class="font-display text-2xl md:text-3xl">5. В схеме «сумки онлайн»</h2>
+      <ul class="mt-5 list-disc space-y-3 pl-5 text-sm text-mute">
+        <li>
+          <strong class="text-paper">Маркетплейсы (Ozon, WB):</strong> ИП/ООО; чеки покупателям пробивает маркетплейс.
+        </li>
+        <li>
+          <strong class="text-paper">Свой сайт + ЮKassa:</strong> чек по 54-ФЗ (касса или «Чеки от ЮKassa») —
+          подключить до запуска оплаты.
+        </li>
+        <li>
+          <strong class="text-paper">Маркировка «Честный знак»:</strong> проверить товарные группы; обычно текстильные
+          сумки не попадают, но свериться.
+        </li>
+        <li>
+          <strong class="text-paper">Китай / ввоз:</strong> ВЭД, таможня, НДС при ввозе — отдельная тема, обсудить с
+          брокером.
+        </li>
+      </ul>
+    </section>
+
+    <section id="summary" class="mt-14 scroll-mt-24">
+      <h2 class="font-display text-2xl md:text-3xl">Итог</h2>
+      <div class="mt-5 grid gap-4 md:grid-cols-2">
+        <div class="rounded-2xl border border-accent/40 bg-accent/10 p-5">
+          <p class="text-xs uppercase tracking-[0.25em] text-accent">Самое простое</p>
+          <p class="mt-2 text-sm text-paper">
+            ИП, УСН 6% «Доходы», без сотрудников, расчётный счёт, касса или чеки ЮKassa.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-accent-2/40 bg-accent-2/10 p-5">
+          <p class="text-xs uppercase tracking-[0.25em] text-accent-2">Самое экономичное при низкой марже</p>
+          <p class="mt-2 text-sm text-paper">
+            ИП на УСН 15% «Доходы − расходы»; хранить все закупочные и маркетплейсные документы.
+          </p>
+        </div>
+      </div>
+      <p class="mt-8 text-xs text-mute">
+        Памятка носит справочный характер и не заменяет консультацию налогового специалиста.
+      </p>
+      <a href={base} class="mt-6 inline-flex rounded-full border border-line px-5 py-2 text-sm hover:border-accent">
+        ← На главную
+      </a>
+    </section>
+  </article>
+</Layout>
